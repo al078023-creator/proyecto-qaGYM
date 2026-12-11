@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QUEST DESBLOQUEADA: ¿Vamos al Gym, Hannia? 🏋️‍♀️</title>
+
+  <!-- Google Fonts Pixel Art: Press Start 2P (títulos) y VT323 (textos/botones) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Capa CRT / scanlines sutiles (decorativa) -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Canvas para lluvia de confeti pixelado en pantalla de victoria -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Capa para globos/corazones flotantes del Easter Egg -->
+  <div id="easter-egg-layer" class="easter-egg-layer" aria-hidden="true"></div>
+
+  <!-- Mancuernas Pixel Art en las 4 esquinas -->
+  <div class="corner-dumbbells" aria-hidden="true">
+    <svg class="dumbbell corner-tl" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <rect x="2" y="7" width="3" height="10" fill="#4a4e69" />
+      <rect x="2" y="7" width="1" height="10" fill="#8d99ae" />
+      <rect x="5" y="5" width="3" height="14" fill="#2b2d42" />
+      <rect x="5" y="5" width="1" height="14" fill="#edf2f4" />
+      <rect x="6" y="6" width="1" height="12" fill="#ff2a6d" />
+      <rect x="8" y="10" width="8" height="4" fill="#8d99ae" />
+      <rect x="8" y="10" width="8" height="1" fill="#edf2f4" />
+      <rect x="16" y="5" width="3" height="14" fill="#2b2d42" />
+      <rect x="16" y="5" width="1" height="14" fill="#edf2f4" />
+      <rect x="17" y="6" width="1" height="12" fill="#ff2a6d" />
+      <rect x="19" y="7" width="3" height="10" fill="#4a4e69" />
+      <rect x="21" y="7" width="1" height="10" fill="#2b2d42" />
+    </svg>
+
+    <svg class="dumbbell corner-tr" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <rect x="2" y="7" width="3" height="10" fill="#4a4e69" />
+      <rect x="2" y="7" width="1" height="10" fill="#8d99ae" />
+      <rect x="5" y="5" width="3" height="14" fill="#2b2d42" />
+      <rect x="5" y="5" width="1" height="14" fill="#edf2f4" />
+      <rect x="6" y="6" width="1" height="12" fill="#ffd700" />
+      <rect x="8" y="10" width="8" height="4" fill="#8d99ae" />
+      <rect x="8" y="10" width="8" height="1" fill="#edf2f4" />
+      <rect x="16" y="5" width="3" height="14" fill="#2b2d42" />
+      <rect x="16" y="5" width="1" height="14" fill="#edf2f4" />
+      <rect x="17" y="6" width="1" height="12" fill="#ffd700" />
+      <rect x="19" y="7" width="3" height="10" fill="#4a4e69" />
+      <rect x="21" y="7" width="1" height="10" fill="#2b2d42" />
+    </svg>
+
+    <svg class="dumbbell corner-bl" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <rect x="2" y="7" width="3" height="10" fill="#4a4e69" />
+      <rect x="2" y="7" width="1" height="10" fill="#8d99ae" />
+      <rect x="5" y="5" width="3" height="14" fill="#2b2d42" />
+      <rect x="5" y="5" width="1" height="14" fill="#edf2f4" />
+      <rect x="6" y="6" width="1" height="12" fill="#ffd700" />
+      <rect x="8" y="10" width="8" height="4" fill="#8d99ae" />
+      <rect x="8" y="10" width="8" height="1" fill="#edf2f4" />
+      <rect x="16" y="5" width="3" height="14" fill="#2b2d42" />
+      <rect x="16" y="5" width="1" height="14" fill="#edf2f4" />
+      <rect x="17" y="6" width="1" height="12" fill="#ffd700" />
+      <rect x="19" y="7" width="3" height="10" fill="#4a4e69" />
+      <rect x="21" y="7" width="1" height="10" fill="#2b2d42" />
+    </svg>
+
+    <svg class="dumbbell corner-br" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <rect x="2" y="7" width="3" height="10" fill="#4a4e69" />
+      <rect x="2" y="7" width="1" height="10" fill="#8d99ae" />
+      <rect x="5" y="5" width="3" height="14" fill="#2b2d42" />
+      <rect x="5" y="5" width="1" height="14" fill="#edf2f4" />
+      <rect x="6" y="6" width="1" height="12" fill="#ff2a6d" />
+      <rect x="8" y="10" width="8" height="4" fill="#8d99ae" />
+      <rect x="8" y="10" width="8" height="1" fill="#edf2f4" />
+      <rect x="16" y="5" width="3" height="14" fill="#2b2d42" />
+      <rect x="16" y="5" width="1" height="14" fill="#edf2f4" />
+      <rect x="17" y="6" width="1" height="12" fill="#ff2a6d" />
+      <rect x="19" y="7" width="3" height="10" fill="#4a4e69" />
+      <rect x="21" y="7" width="1" height="10" fill="#2b2d42" />
+    </svg>
+  </div>
+
+  <main class="arcade-shell">
+    <!-- Barra superior estilo HUD de videojuego -->
+    <header class="arcade-hud">
+      <div class="hud-players">
+        <span class="hud-tag">P1: EDWIN</span>
+        <span class="hud-vs">+</span>
+        <span class="hud-tag hud-tag--hannia">P2: HANNIA</span>
+      </div>
+      <div class="hud-controls">
+        <button id="sound-toggle" type="button" class="hud-btn" aria-pressed="true"
+          aria-label="Activar o silenciar efectos de sonido 8-bit">
+          SFX: ON
+        </button>
+      </div>
+    </header>
+
+    <!-- Zona superior: Barra Olímpica Pixel Art Interactiva (Easter Egg) -->
+    <section class="barbell-stage" aria-label="Barra olímpica interactiva">
+      <button id="barbell-btn" type="button" class="barbell-button" aria-describedby="barbell-hint"
+        aria-label="Levantar barra olímpica pixel art">
+        <svg class="barbell-svg" viewBox="0 0 96 28" shape-rendering="crispEdges" aria-hidden="true">
+          <!-- Extremos de la barra -->
+          <rect x="2" y="12" width="92" height="4" fill="#8d99ae" />
+          <rect x="2" y="12" width="92" height="1" fill="#edf2f4" />
+          <rect x="2" y="15" width="92" height="1" fill="#4a4e69" />
+
+          <!-- Discos izquierdos (grande, mediano, chico) -->
+          <!-- Disco 1 (45lb gris oscuro / borde metálico) -->
+          <rect x="9" y="3" width="5" height="22" fill="#2b2d42" />
+          <rect x="9" y="3" width="1" height="22" fill="#8d99ae" />
+          <rect x="10" y="4" width="3" height="20" fill="#4a4e69" />
+          <rect x="11" y="6" width="1" height="16" fill="#8d99ae" />
+
+          <!-- Disco 2 (25lb rojo neón) -->
+          <rect x="15" y="5" width="4" height="18" fill="#a80e42" />
+          <rect x="15" y="5" width="1" height="18" fill="#ff7aa2" />
+          <rect x="16" y="6" width="2" height="16" fill="#ff2a6d" />
+
+          <!-- Disco 3 (10lb dorado campeón) -->
+          <rect x="20" y="7" width="3" height="14" fill="#b8860b" />
+          <rect x="20" y="7" width="1" height="14" fill="#fff099" />
+          <rect x="21" y="8" width="1" height="12" fill="#ffd700" />
+
+          <!-- Seguro izquierdo -->
+          <rect x="24" y="10" width="2" height="8" fill="#edf2f4" />
+          <rect x="25" y="10" width="1" height="8" fill="#8d99ae" />
+
+          <!-- Moleteado central (knurling) -->
+          <rect x="34" y="12" width="10" height="4" fill="#4a4e69" />
+          <rect x="35" y="13" width="8" height="2" fill="#8d99ae" />
+          <rect x="52" y="12" width="10" height="4" fill="#4a4e69" />
+          <rect x="53" y="13" width="8" height="2" fill="#8d99ae" />
+
+          <!-- Seguro derecho -->
+          <rect x="70" y="10" width="2" height="8" fill="#edf2f4" />
+          <rect x="70" y="10" width="1" height="8" fill="#8d99ae" />
+
+          <!-- Discos derechos -->
+          <!-- Disco 3 (10lb dorado campeón) -->
+          <rect x="73" y="7" width="3" height="14" fill="#b8860b" />
+          <rect x="73" y="7" width="1" height="14" fill="#fff099" />
+          <rect x="74" y="8" width="1" height="12" fill="#ffd700" />
+
+          <!-- Disco 2 (25lb rojo neón) -->
+          <rect x="77" y="5" width="4" height="18" fill="#a80e42" />
+          <rect x="77" y="5" width="1" height="18" fill="#ff7aa2" />
+          <rect x="78" y="6" width="2" height="16" fill="#ff2a6d" />
+
+          <!-- Disco 1 (45lb gris) -->
+          <rect x="82" y="3" width="5" height="22" fill="#2b2d42" />
+          <rect x="82" y="3" width="1" height="22" fill="#8d99ae" />
+          <rect x="83" y="4" width="3" height="20" fill="#4a4e69" />
+          <rect x="84" y="6" width="1" height="16" fill="#8d99ae" />
+        </svg>
+        <span class="rep-counter" id="rep-counter">REPS: 0/5</span>
+      </button>
+      <p id="barbell-hint" class="barbell-hint">Toca la barra para hacer reps...</p>
+
+      <!-- Mensaje flotante del Easter Egg -->
+      <div id="pr-toast" class="pr-toast" role="status" aria-live="polite" hidden>
+        ¡PR desbloqueado! Hannia + Edwin = El mejor dúo
+      </div>
+    </section>
+
+    <!-- PANTALLA 1: INVITACIÓN PRINCIPAL -->
+    <section id="invite-screen" class="arcade-card">
+      <div class="quest-badge">★ MISIÓN COOPERATIVA ★</div>
+
+      <h1 class="quest-title">
+        QUEST DESBLOQUEADA: ¿VAMOS AL GYM JUNTOS, HANNIA?
+      </h1>
+
+      <p class="quest-subtitle">
+        Objetivo: Entrenar pesado y pasarla increíble.
+        <span class="reward-line">Recompensa: +1000 XP y post-workout meal 🍔✨</span>
+      </p>
+
+      <div class="rpg-stats" aria-hidden="true">
+        <div class="stat-chip">
+          <span class="stat-label">ENERGÍA</span>
+          <span class="stat-bar"><span class="stat-fill stat-fill--green"></span></span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">HYPE</span>
+          <span class="stat-bar"><span class="stat-fill stat-fill--gold"></span></span>
+        </div>
+      </div>
+
+      <div id="choice-arena" class="choice-arena">
+        <div class="yes-slot">
+          <button id="btn-yes" type="button" class="arcade-btn arcade-btn--yes">
+            ¡SÍ, VAMOS! 💪
+          </button>
+        </div>
+
+        <div id="no-slot" class="no-slot">
+          <button id="btn-no" type="button" class="arcade-btn arcade-btn--no">
+            NO 😢
+          </button>
+        </div>
+      </div>
+
+      <p id="dodge-status" class="dodge-status" aria-live="polite"></p>
+    </section>
+
+    <!-- PANTALLA 2: VICTORIA (Oculta inicialmente) -->
+    <section id="victory-screen" class="arcade-card victory-card" hidden>
+      <div class="quest-badge quest-badge--gold">🏆 QUEST COMPLETADA 🏆</div>
+
+      <h2 id="victory-heading" class="victory-title" tabindex="-1">
+        ¡MISIÓN ACEPTADA, HANNIA!
+      </h2>
+
+      <!-- Ilustración Pixel Art animada inspirada en Chris Bumstead (CBum) + Globo de diálogo -->
+      <div class="cbum-scene">
+        <div class="cbum-figure-wrap">
+          <!-- CBum Pixel Art SVG (40x44 crisp-edges) -->
+          <svg class="cbum-svg" viewBox="0 0 40 44" role="img"
+            aria-label="Ilustración pixel art de fisicoculturista campeón con bigote haciendo pose clásica de doble bíceps"
+            shape-rendering="crispEdges">
+            <title>Campeón de fisicoculturismo pixel art en pose clásica</title>
+
+            <!-- Destellos de campeón animados -->
+            <g class="cbum-sparkles">
+              <rect x="3" y="4" width="1" height="3" fill="#ffd700" />
+              <rect x="2" y="5" width="3" height="1" fill="#ffd700" />
+              <rect x="36" y="5" width="1" height="3" fill="#ffd700" />
+              <rect x="35" y="6" width="3" height="1" fill="#ffd700" />
+              <rect x="20" y="1" width="1" height="2" fill="#05d97e" />
+            </g>
+
+            <!-- Cabello estilo clásico peinado atrás (mullet corto / fade) -->
+            <rect x="16" y="4" width="8" height="2" fill="#3b2314" />
+            <rect x="15" y="5" width="10" height="3" fill="#4f301c" />
+            <rect x="17" y="4" width="6" height="1" fill="#6b442a" />
+            <!-- Cabello trasero lateral -->
+            <rect x="15" y="8" width="1" height="4" fill="#3b2314" />
+            <rect x="24" y="8" width="1" height="4" fill="#3b2314" />
+
+            <!-- Cabeza y cara -->
+            <rect x="16" y="7" width="8" height="8" fill="#e0a97d" />
+            <rect x="16" y="7" width="8" height="1" fill="#f3c6a5" />
+            <rect x="15" y="9" width="1" height="3" fill="#b87a52" />
+            <rect x="24" y="9" width="1" height="3" fill="#b87a52" />
+
+            <!-- Cejas y ojos determinados -->
+            <rect x="17" y="9" width="2" height="1" fill="#3b2314" />
+            <rect x="21" y="9" width="2" height="1" fill="#3b2314" />
+            <rect x="17" y="10" width="2" height="1" fill="#1a1a2e" />
+            <rect x="21" y="10" width="2" height="1" fill="#1a1a2e" />
+            <rect x="17" y="10" width="1" height="1" fill="#ffffff" />
+            <rect x="21" y="10" width="1" height="1" fill="#ffffff" />
+
+            <!-- Nariz sutil -->
+            <rect x="19" y="11" width="2" height="1" fill="#c98c60" />
+
+            <!-- Icónico Bigote CBum -->
+            <rect x="17" y="12" width="6" height="2" fill="#3b2314" />
+            <rect x="16" y="13" width="2" height="1" fill="#2a180d" />
+            <rect x="22" y="13" width="2" height="1" fill="#2a180d" />
+            <rect x="18" y="12" width="4" height="1" fill="#54331d" />
+            <!-- Sonrisa campeona -->
+            <rect x="19" y="14" width="2" height="1" fill="#ffffff" />
+
+            <!-- Cuello y trapecios masivos -->
+            <rect x="18" y="15" width="4" height="2" fill="#c98c60" />
+            <rect x="15" y="16" width="10" height="2" fill="#e0a97d" />
+            <rect x="16" y="16" width="8" height="1" fill="#f3c6a5" />
+
+            <!-- Torso en V (pecho, lats, hombros) -->
+            <!-- Hombros / deltoides redondos -->
+            <rect x="10" y="17" width="4" height="5" fill="#e0a97d" />
+            <rect x="10" y="17" width="3" height="2" fill="#f3c6a5" />
+            <rect x="26" y="17" width="4" height="5" fill="#e0a97d" />
+            <rect x="27" y="17" width="3" height="2" fill="#f3c6a5" />
+
+            <!-- Pectorales definidos -->
+            <rect x="14" y="18" width="12" height="5" fill="#e0a97d" />
+            <rect x="14" y="18" width="5" height="3" fill="#f3c6a5" />
+            <rect x="21" y="18" width="5" height="3" fill="#f3c6a5" />
+            <rect x="19" y="19" width="2" height="3" fill="#b87a52" />
+            <rect x="14" y="22" width="12" height="1" fill="#b87a52" />
+
+            <!-- Lats (espalda ancha en V) -->
+            <rect x="12" y="21" width="2" height="4" fill="#b87a52" />
+            <rect x="26" y="21" width="2" height="4" fill="#b87a52" />
+            <rect x="13" y="23" width="2" height="3" fill="#c98c60" />
+            <rect x="25" y="23" width="2" height="3" fill="#c98c60" />
+
+            <!-- Cintura estrecha y 6-pack abs -->
+            <rect x="15" y="23" width="10" height="8" fill="#e0a97d" />
+            <rect x="16" y="24" width="3" height="2" fill="#f3c6a5" />
+            <rect x="21" y="24" width="3" height="2" fill="#f3c6a5" />
+            <rect x="16" y="27" width="3" height="2" fill="#f3c6a5" />
+            <rect x="21" y="27" width="3" height="2" fill="#f3c6a5" />
+            <rect x="19" y="24" width="2" height="6" fill="#b87a52" />
+            <rect x="16" y="26" width="8" height="1" fill="#b87a52" />
+            <rect x="16" y="29" width="8" height="1" fill="#b87a52" />
+
+            <!-- Brazos izquierdo y derecho en pose Doble Bíceps (grupo animado) -->
+            <g class="cbum-arms">
+              <!-- Bíceps izquierdo -->
+              <rect x="5" y="17" width="5" height="4" fill="#e0a97d" />
+              <rect x="6" y="16" width="4" height="2" fill="#f3c6a5" />
+              <rect x="6" y="20" width="4" height="1" fill="#b87a52" />
+              <!-- Antebrazo y puño izquierdo -->
+              <rect x="4" y="11" width="3" height="7" fill="#e0a97d" />
+              <rect x="4" y="11" width="1" height="6" fill="#f3c6a5" />
+              <rect x="4" y="8" width="4" height="3" fill="#c98c60" />
+              <rect x="5" y="8" width="3" height="2" fill="#f3c6a5" />
+
+              <!-- Bíceps derecho -->
+              <rect x="30" y="17" width="5" height="4" fill="#e0a97d" />
+              <rect x="30" y="16" width="4" height="2" fill="#f3c6a5" />
+              <rect x="30" y="20" width="4" height="1" fill="#b87a52" />
+              <!-- Antebrazo y puño derecho -->
+              <rect x="33" y="11" width="3" height="7" fill="#e0a97d" />
+              <rect x="35" y="11" width="1" height="6" fill="#f3c6a5" />
+              <rect x="32" y="8" width="4" height="3" fill="#c98c60" />
+              <rect x="32" y="8" width="3" height="2" fill="#f3c6a5" />
+            </g>
+
+            <!-- Trunks clásicos negros con cinturón dorado campeón -->
+            <rect x="14" y="31" width="12" height="1" fill="#ffd700" />
+            <rect x="14" y="32" width="12" height="4" fill="#161622" />
+            <rect x="18" y="32" width="4" height="2" fill="#2b2d42" />
+            <rect x="19" y="31" width="2" height="1" fill="#fff099" />
+
+            <!-- Cuádriceps definidos -->
+            <rect x="14" y="36" width="5" height="7" fill="#e0a97d" />
+            <rect x="15" y="36" width="2" height="5" fill="#f3c6a5" />
+            <rect x="17" y="37" width="1" height="4" fill="#b87a52" />
+
+            <rect x="21" y="36" width="5" height="7" fill="#e0a97d" />
+            <rect x="23" y="36" width="2" height="5" fill="#f3c6a5" />
+            <rect x="22" y="37" width="1" height="4" fill="#b87a52" />
+          </svg>
+        </div>
+
+        <!-- Globo de diálogo retro estilo RPG -->
+        <div class="speech-bubble">
+          <p class="speech-text">
+            "¡EXCELENTE ELECCIÓN! ALLÁ TE ESPERAMOS, HANNIA. LIGHT WEIGHT BABY!"
+          </p>
+          <span class="speech-speaker">— COACH CBUM (PIXEL EDITION)</span>
+        </div>
+      </div>
+
+      <!-- Formulario sencillo de confirmación (Formspree + WhatsApp) -->
+      <!--
+        ================================================================
+        INSTRUCCIÓN FORMSPREE:
+        Reemplaza "TU_ID_AQUI" en el atributo action con tu endpoint
+        real de Formspree (ej: https://formspree.io/f/xyza1234).
+        ================================================================
+      -->
+      <form id="gym-form" class="gym-form" action="https://formspree.io/f/mwlblklb" method="POST">
+        <input type="hidden" name="invitada" value="Hannia">
+        <input type="hidden" name="estado" value="Aceptó ir al gym">
+
+        <fieldset class="muscle-fieldset">
+          <legend class="form-legend">1. ¿QUÉ MÚSCULO ENTRENAMOS?</legend>
+          <div class="muscle-grid">
+            <label class="muscle-option">
+              <input type="radio" name="musculo" value="Pierna" checked required>
+              <span class="muscle-card">
+                <svg class="pixel-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <!-- Pierna pixel art (cuádriceps, pantorrilla y tenis) -->
+                  <rect x="4" y="1" width="5" height="3" fill="#e0a97d" />
+                  <rect x="5" y="1" width="3" height="2" fill="#f3c6a5" />
+                  <rect x="4" y="4" width="6" height="3" fill="#e0a97d" />
+                  <rect x="6" y="4" width="3" height="2" fill="#f3c6a5" />
+                  <rect x="4" y="5" width="1" height="2" fill="#b87a52" />
+                  <rect x="8" y="6" width="4" height="2" fill="#e0a97d" />
+                  <rect x="10" y="6" width="2" height="1" fill="#f3c6a5" />
+                  <rect x="8" y="8" width="3" height="3" fill="#e0a97d" />
+                  <rect x="8" y="8" width="1" height="3" fill="#b87a52" />
+                  <rect x="7" y="11" width="3" height="1" fill="#edf2f4" />
+                  <rect x="6" y="12" width="6" height="2" fill="#ff2a6d" />
+                  <rect x="12" y="13" width="2" height="1" fill="#ff2a6d" />
+                  <rect x="6" y="14" width="8" height="1" fill="#edf2f4" />
+                </svg>
+                <span>Pierna</span>
+              </span>
+            </label>
+            <label class="muscle-option">
+              <input type="radio" name="musculo" value="Espalda">
+              <span class="muscle-card">
+                <svg class="pixel-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <!-- Águila pixel art con alas abiertas (Espalda) -->
+                  <rect x="6" y="2" width="3" height="3" fill="#fffffe" />
+                  <rect x="5" y="3" width="1" height="1" fill="#ffd700" />
+                  <rect x="7" y="3" width="1" height="1" fill="#1a1a2e" />
+                  <!-- Ala izquierda -->
+                  <rect x="1" y="4" width="4" height="2" fill="#5c3a21" />
+                  <rect x="2" y="6" width="4" height="2" fill="#4a2e19" />
+                  <rect x="3" y="8" width="3" height="1" fill="#3b2314" />
+                  <!-- Ala derecha -->
+                  <rect x="10" y="4" width="4" height="2" fill="#5c3a21" />
+                  <rect x="10" y="6" width="4" height="2" fill="#4a2e19" />
+                  <rect x="10" y="8" width="3" height="1" fill="#3b2314" />
+                  <!-- Cuerpo y cola -->
+                  <rect x="6" y="5" width="4" height="5" fill="#4a2e19" />
+                  <rect x="7" y="6" width="2" height="3" fill="#6b442a" />
+                  <rect x="6" y="10" width="4" height="2" fill="#edf2f4" />
+                  <!-- Garras -->
+                  <rect x="6" y="12" width="1" height="2" fill="#ffd700" />
+                  <rect x="9" y="12" width="1" height="2" fill="#ffd700" />
+                </svg>
+                <span>Espalda</span>
+              </span>
+            </label>
+            <label class="muscle-option">
+              <input type="radio" name="musculo" value="Pecho/Hombro">
+              <span class="muscle-card">
+                <svg class="pixel-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <!-- Brazo flexionado / bíceps pixel art -->
+                  <rect x="3" y="3" width="3" height="3" fill="#e0a97d" />
+                  <rect x="4" y="3" width="2" height="2" fill="#f3c6a5" />
+                  <rect x="2" y="4" width="1" height="2" fill="#b87a52" />
+                  <rect x="3" y="6" width="2" height="5" fill="#e0a97d" />
+                  <rect x="3" y="6" width="1" height="4" fill="#f3c6a5" />
+                  <rect x="6" y="7" width="4" height="3" fill="#e0a97d" />
+                  <rect x="7" y="6" width="3" height="2" fill="#f3c6a5" />
+                  <rect x="4" y="10" width="8" height="3" fill="#e0a97d" />
+                  <rect x="5" y="12" width="6" height="1" fill="#b87a52" />
+                  <rect x="11" y="8" width="3" height="5" fill="#e0a97d" />
+                  <rect x="12" y="8" width="2" height="3" fill="#f3c6a5" />
+                  <rect x="13" y="11" width="1" height="2" fill="#b87a52" />
+                </svg>
+                <span>Pecho/Hombro</span>
+              </span>
+            </label>
+            <label class="muscle-option">
+              <input type="radio" name="musculo" value="Full Body">
+              <span class="muscle-card">
+                <svg class="pixel-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <!-- Fuego pixel art (Full Body) -->
+                  <rect x="7" y="1" width="2" height="2" fill="#ff2a6d" />
+                  <rect x="6" y="3" width="4" height="2" fill="#ff2a6d" />
+                  <rect x="9" y="2" width="1" height="2" fill="#ff6b1a" />
+                  <rect x="4" y="5" width="8" height="3" fill="#ff2a6d" />
+                  <rect x="5" y="4" width="2" height="2" fill="#ff6b1a" />
+                  <rect x="10" y="5" width="2" height="3" fill="#ff6b1a" />
+                  <rect x="3" y="8" width="10" height="4" fill="#ff6b1a" />
+                  <rect x="4" y="12" width="8" height="2" fill="#ff2a6d" />
+                  <rect x="6" y="14" width="4" height="1" fill="#a80e42" />
+                  <!-- Núcleo dorado -->
+                  <rect x="6" y="6" width="4" height="6" fill="#ffd700" />
+                  <rect x="5" y="9" width="6" height="3" fill="#ffd700" />
+                  <rect x="7" y="9" width="2" height="3" fill="#fff5b8" />
+                </svg>
+                <span>Full Body</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-row">
+          <label for="horario-select" class="form-label">2. ¿CUÁNDO VAMOS? (DÍA / HORA)</label>
+          <select id="horario-select" name="horario" class="arcade-select">
+            <option value="Hoy en la tarde">Hoy en la tarde</option>
+            <option value="Mañana en la mañana">Mañana en la mañana</option>
+            <option value="Mañana en la tarde">Mañana en la tarde</option>
+            <option value="Este fin de semana">Este fin de semana</option>
+            <option value="Por definir por WhatsApp">Por definir por WhatsApp</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button id="submit-btn" type="submit" class="arcade-btn arcade-btn--submit">
+            📩 ENVIAR CONFIRMACIÓN
+          </button>
+
+          <!--
+            ================================================================
+            INSTRUCCIÓN WHATSAPP:
+            Reemplaza "52TU_NUMERO" en app.js (const WHATSAPP_NUMBER) y en
+            este href con tu número de WhatsApp con lada (ej: 5215512345678).
+            ================================================================
+          -->
+          <a id="whatsapp-btn" class="arcade-btn arcade-btn--whatsapp"
+            href="https://wa.me/529811168272?text=%C2%A1Acepto%20la%20misi%C3%B3n!%20Vamos%20al%20gym.%20Entrenamos%3A%20Pierna"
+            target="_blank" rel="noopener noreferrer">
+            💬 AVISAR POR WHATSAPP
+          </a>
+        </div>
+
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+
+</html>
